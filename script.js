@@ -1,5 +1,7 @@
 $("#loginForm").submit(function(event){
 
+    console.log("Form Submitted");
+
     event.preventDefault(); 
 
     let email = $("#email").val();
@@ -23,6 +25,8 @@ $("#loginForm").submit(function(event){
         method: "GET",
         success: function(data){
 
+            console.log("Data received:", data);
+
             let validUser = false;
 
             data.forEach(function(user){
@@ -38,6 +42,7 @@ $("#loginForm").submit(function(event){
             }
         },
         error: function(){
+            console.log("AJAX Error Occurred");
             $("#message").text("Error loading data");
         }
     });
